@@ -1,0 +1,1122 @@
+{| align=right
+| __TOC__
+|}
+This Wiki is copied from my internal view for public information.
+
+== Build Tools ==
+{| class="wikitable"
+! Library
+! Description
+|-
+| [[RJCP.MSBuildTasks]] || Automation for Authenticode signing (Windows only); GIT Revision Control. Takes some concepts from RjBuild and integrates into MSBuild.
+|-
+| [[VisualStudioSolutionSorter|RJCP.VsSolutionSort]] || Sort solution files by folder structure order
+|}
+
+=== RJCP.MSBuildTasks ===
+See history and detailed release notes at [[RJCP.MSBuildTasks]]. This library is built independently of the other libraries.
+{| class="wikitable"
+! Date
+! Label
+! Notes
+|-
+| 10/08/2021 || release/buildtasks/v0.1.0 || Authenticode signing with signtool
+|-
+| 05/09/2021 || release/buildtasks/v0.2.0 || First release with GIT information
+|-
+| 10/09/2021 || release/buildtasks/v0.2.1 || Allow to work with .NET Core and .NET Framework; Fix GIT errors; Add <tt?-dirty; Add <code>none</code> source provider
+|-
+| 19/09/2021 || release/buildtasks/v0.2.2 || Fix NuGet packaging; Remove caching; Don't set PackageVersion; Stop popup windows for GIT/SignTool.
+|-
+| 09/04/2023 || release/buildtasks/v0.2.3 || Fix compatibility with Windows 11 SDK 10.0.22621
+|-
+| 02/07/2023 || release/buildtasks/v0.2.4 || Stability issues on Linux for running git commands
+|-
+| 20/04/2025 || release/buildtasks/v0.2.5 || Process execution robustness, .NET Core 6.0, Better label diagnostics, allow overrides
+|}
+
+=== RJCP.VsSolutionSort ===
+{| class="wikitable"
+! Date
+! Label
+! Notes
+|-
+| 15/01/2024 || release/v1.0.0 || Original version against .NET Core 6.0 and 8.0
+|-
+| 21/04/2025 || release/v1.0.1 || Clean up using new RJCP.CommandLine v0.9.1
+|}
+
+== Library Projects ==
+=== Important .NET Versions ===
+When maintaining a library, we should consider the following constraints on the .NET Versions
+
+:{| class=wikitable
+! Windows Version !! Maximum Supported .NET
+|-
+| Windows XP
+| .NET 4.0 Framework
+|-
+| Windows 7
+| .NET 4.8 Framework; .NET Core 6.0
+|}
+
+=== Next Release Preparation ===
+The following projects have changed that they should be part of the next release. On a release, the table should be cleared (update the Old Version and remove the Next Release Version).
+
+It helps to identify projects that are known which must be updated (ensure to pull to the master). The "missing" projects should be checked on an update. Also check the difference between the release branch and master/HEAD.
+
+:{| class=wikitable
+! Repository !! Package !! Old<br>Version !! Next<br>Version !! Notes
+|-
+| bufferio || RJCP.IO.Buffer|| v0.2.2 || || 
+|-
+| commandline || RJCP.Core.CommandLine || v0.9.1 || || Needed for VsSolutionSort
+|-
+| cpuid || RJCP.Diagnostics.CpuId || v0.8.1 || || 
+|-
+| crashreporter || RJCP.Diagnostics.CrashReporter || v0.5.2 || || 
+|-
+| datastructures || RJCP.Core.Datastructures || v0.2.1 || || 
+|-
+| devicemgr || RJCP.IO.Device|| v0.8.2 || || 
+|-
+| environment || RJCP.Core.Environment || v0.3.0 || || 
+|-
+| environment || RJCP.Core.Environment.Version || v0.3.1 || || 
+|-
+| environment || RJCP.Core.SysCompat || v0.2.0 || || 
+|-
+| log || RJCP.Diagnostics.Log || v0.8.2 || || 
+|-
+| log || RJCP.Diagnostics.Log.Dlt || v0.8.2 || || 
+|-
+| log || dltdump || v1.0.2 || || 
+|-
+| nunitextensions || RJCP.CodeQuality || v0.6.2 || || 
+|-
+| path || RJCP.IO.Path || v0.2.1 || || 
+|-
+| serialportstream || RJCP.SerialPortStream || v3.0.2 || || 
+|-
+| serialportstream || RJCP.SerialPortStream.Virtual || v3.0.1 || || 
+|-
+| textutils || RJCP.Core.Text || v0.5.1 || || 
+|-
+| thread || RJCP.Threading || v0.2.1 || || 
+|-
+| trace || RJCP.Diagnostics.Trace || v0.2.1 || || 
+|-
+| volumedevinfo || RJCP.IO.VolumeDeviceInfo || - || || 
+|-
+| xml || RJCP.Core.Xml || 0.2.1 || || 
+|}
+
+=== Release History ===
+From the release label, search in the tables in the following sections to determine what was released at that time.
+
+:{| class="wikitable"
+! Date !! Label (release/...) !! OS !! SDK
+|-
+| 2023-06-08 || 2023w23.5 || Win 10.19045 || 7.0.304
+|-
+| 2024-03-09 || 2024w10.6 || Win 10.19045.4046 (22H2) || 8.0.200
+|-
+| 2025-04-20 || 2025w16.7 || Win 11 22631.5189 (23H2) || 9.0.203
+|}
+
+To get the SDK:
+ $ '''dotnet --list-sdks'''
+ 2.1.526 [C:\Program Files\dotnet\sdk]
+ 2.1.818 [C:\Program Files\dotnet\sdk]
+ 3.1.426 [C:\Program Files\dotnet\sdk]
+ 5.0.104 [C:\Program Files\dotnet\sdk]
+ 5.0.214 [C:\Program Files\dotnet\sdk]
+ 5.0.303 [C:\Program Files\dotnet\sdk]
+ 7.0.203 [C:\Program Files\dotnet\sdk]
+ 8.0.200 [C:\Program Files\dotnet\sdk]
+
+==== Determining a Compatibility Table ====
+[[File:20240326_NuGetPackageDependencies_RJCP_Example.png|thumb|NuGet Example for Dependencies|alt=|240x240px]]
+
+It is useful to know what versions of each library are consistent with one another. All projects are built at the same time. Only projects that have changed need to be released.
+
+===== Method 1: Using the Table =====
+Determining Dependencies from this Wiki page:
+# If you have a version of a library, determine it's release label
+# From the release label, map to the version of all other libraries
+# If a library doesn't have a specific entry, then the next earlier version of that library was part of the release
+
+Note, it may be possible that other versions are compatible, but they have not been tested.
+
+===== Method 2: Using the NuGet Package =====
+The NuGet package has the explicit versions that are compatible. While the NuGet version usually has "RJCP.Package <u>></u> x.y.z", it should be assumed that only the lowest possible version is compatible. See the figure to the right ''NuGet Example for Dependencies''.
+{{clear}}
+
+== Library Detailed History ==
+The detailed history tracks the versions and dependencies. This is to support configuration management, as each library follows their own versioning scheme.
+
+If a version is not delivered, and it is marked '''bold''', it indicates this should be a release candidate for the next release.
+
+=== RJCP.DLL.BufferIO ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.IO.Buffer.dll
+|-
+| '''Submodule Path''' || framework/buffer
+|-
+| '''Namespace''' || RJCP..IO
+|-
+| '''Description''' || AsyncResult, [[CircularBuffer]], MemoryRead/WriteBuffer, Timer
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || net40, net45 || netstd2.1 || Full || Full || - ||
+|-
+| 0.2.1 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || SysCompat ||
+|-
+| 0.2.2 || 2025w16.7 || net40, net462 || net6.0, net8.0 || Full || Full || SysCompat
+| ConfigureAwait(false)
+|}
+
+=== RJCP.DLL.CodeQuality ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.CodeQuality.dll
+|-
+| '''Submodule Path''' || framework/nunitextensions
+|-
+| '''Namespace''' || RJCP.CodeQuality<br>RJCP.CodeQuality.NUnitExtensions
+|-
+| '''Description''' || Unit Testing support
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.6.0 || 2023w23.5 || net40, net461 || netstd2.1 || Full || Full || Environment
+|
+|-
+| 0.6.1 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || Environment, SysCompat
+| Adds SparseStream, SimpleStream, WriteOnlyStream, ReadLimitStream. Needed for Log and Log.DLT.
+|-
+| 0.6.2 || 2025w16.7 || net40, net462 || net6.0, net8.0 || Full || Full || Environment, SysCompat
+| ConfigureAwait(false)
+|}
+
+=== RJCP.DLL.CommandLine ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.CommandLine.dll
+|-
+| '''Submodule Path''' || framework/commandline
+|-
+| '''Namespace''' || RJCP.Core.CommandLine<br>RJCP.Core.Terminal (0.9.0)
+|-
+| '''Description''' || [[CommandLine Options in C-Sharp]]. Parse command line using Reflection.<br>(0.9.0) Terminal formatting.
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.8.2 || 2023w23.5 || net40 || netstd2.1 || Full || Full || Environment
+|
+|-
+| 0.9.0 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || Environment, SysCompat
+| Major changes to commandline handling. Adds terminal
+|-
+| 0.9.1 || 2025w16.7 || net40, net462 || net6.0, net8.0 || Full || Full || Environment, SysCompat
+| Terminal, ConfigureAwait(false)
+|}
+
+=== RJCP.DLL.CpuId ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Diagnostics.CpuId.dll
+|-
+| '''Submodule Path''' || framework/cpuid
+|-
+| '''Namespace''' || RJCP.Diagnostics
+|-
+| '''Description''' || Get CPU Id Information
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.8.0 || 2023w23.5 || net40 || netstd2.1 || Full || Linux XML readonly || Environment
+|
+|-
+| 0.8.1 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Linux XML readonly || Environment, SysCompat
+| Fixes bugs and rework CPU feature flags
+|}
+
+=== RJCP.DLL.CrashReporter ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Diagnostics.CrashReporter.dll
+|-
+| '''Submodule Path''' || framework/crashreporter
+|-
+| '''Namespace''' || RJCP.Diagnostics
+|-
+| '''Description''' || Support gathering information on a crash.
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.5.0 || 2023w23.5 || net40, net461 || netstd2.1 || Full || Partial || Trace, Environment
+|
+|-
+| 0.5.1 || 2024w10.6 || net40, net462, net48 || net6.0, net8.0 || Full || Partial || SysCompat, Trace, Environment
+| No functional changes. But all new net45->net462 projects would use the net40 library in 0.5.0 (downgrading) and losing/breaking functionality. Lost functionality is async; using inbuilt ZIP
+|-
+| 0.5.2 || 2025w16.7 || net40, net462, net48 || net6.0, net8.0 || Full || Partial || SysCompat, Trace, Environment
+| CVE-2024-48510
+|}
+
+=== RJCP.DLL.Datastructures ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.Datastructures.dll
+|-
+| '''Submodule Path''' || framework/datastructures
+|-
+| '''Namespace''' || RJCP.Core
+|-
+| '''Description''' || [[Cyclic Redundancy Checks|CRC]], SemVer, INamedItem, BitOps
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || net40, net45 || netstd2.1 || Full || Full || -
+|
+|-
+| 0.2.1 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || SysCompat
+| Speed improvement for bit operations. Good for DLT logging.
+|}
+
+=== RJCP.DLL.DeviceManager ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.IO.Device.dll
+|-
+| '''Submodule Path''' || framework/devicemgr
+|-
+| '''Namespace''' || RJCP.IO.DeviceMgr
+|-
+| '''Description''' || Enumerating devices on Windows
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.8.0 || 2023w23.5 || net40, net45 || netstd2.1 || Full || - || Trace, Environment
+|
+|-
+| 0.8.1 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || - || SysCompat, Trace, Environment
+| Must update if providing SerialPortStream 3.0.1 with net462.
+|-
+| 0.8.2 || 2025w16.7 || net40, net462 || net6.0, net8.0 || Full || - || SysCompat, Trace, Environment
+| Made GC more efficient
+|}
+
+=== RJCP.DLL.Environment ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.Environment.dll
+|-
+| '''Submodule Path''' || framework/environment
+|-
+| '''Namespace''' || RJCP.Core.Environment
+|-
+| '''Description''' || XDG, Platform
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || net40 || netstd2.1 || Full || Partial || Trace, Environment
+|
+|-
+| 0.3.0 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Full || SysCompat (net40)
+| Platform checks now for Cygwin. Needed for CommandLine. Fixes dependencies, breaks some code.
+|}
+
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.Environment.Version.dll
+|-
+| '''Submodule Path''' || framework/environment
+|-
+| '''Namespace''' || RJCP.Core.Environment
+|-
+| '''Description''' || [[OSVersion Class|OSVersion]] & WinVersion, NetVersion
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! colspan=2 | Test Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+! WinVersion !! NetVersion
+|-
+| 0.3.0 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Partial || SysCompat, Environment, Path || EnvVersion || EnvVersion
+| Refactor. Can find Mono. Gets the architecture from PE / ELF files. Needs Path
+|-
+| 0.3.1 || 2025w16.7 || net40, net48 || net6.0, net8.0 || Full || Partial || SysCompat, Environment, Path || EnvVersion || EnvVersion
+| Windows 23H2
+|}
+
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.SysCompat.dll
+|-
+| '''Submodule Path''' || framework/environment
+|-
+| '''Namespace''' || System
+|-
+| '''Description''' || Provides compatibility for multi-target-framework projects.
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || -
+| Used by .NET 4.x projects for <code>[SupportedOSPlatform]</code> attributes, <code>ThrowHelper</code>, <code>CallerArgumentExpressionAttribute</code>, reduces cluttering of conditional code in projects.
+|}
+
+=== RJCP.DLL.Log ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Diagnostics.Log.dll
+|-
+| '''Submodule Path''' || framework/log
+|-
+| '''Namespace''' || RJCP.Diagnostics.Log
+|-
+| '''Description''' || Base framework for logging
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.8.0 || 2023w23.5 || - || netstd2.1 || Full || Full || Trace, Datastructures
+|-
+| 0.8.1 || 2024w10.6 || - || net6.0, net8.0 || Full || Full || Trace, Datastructures
+| Fixes in <code>TextIString</code> and <code>TextString</code> constraints
+|-
+| 0.8.2 || 2025w16.7 || - || net6.0, net8.0 || Full || Full || Trace, Datastructures
+| ConfigureAwait(false), cleanup
+|}
+
+:{| class=wikitable
+| '''Assembly''' || RJCP.Diagnostics.Log.Dlt.dll
+|-
+| '''Submodule Path''' || framework/log
+|-
+| '''Namespace''' || RJCP.Diagnostics.Log
+|-
+| '''Description''' || Version 1 DLT Decoder
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.8.0 || 2023w23.5 || - || netstd2.1 || Full || Full || Log, Datastructures, Trace, Text, XML
+|
+|-
+| 0.8.1 || 2024w10.6 || - || net6.0, net8.0 || Full || Full || Log, Datastructures, Trace, Text, XML
+| No changes, updates for dependencies
+|-
+| 0.8.2 || 2025w16.7 || - || net6.0, net8.0 || Full || Full || Trace, Datastructures
+| ConfigureAwait(false), cleanup
+|}
+
+:{| class=wikitable
+| '''Assembly''' || dltdump.exe
+|-
+| '''Submodule Path''' || framework/log
+|-
+| '''Namespace''' || -
+|-
+| '''Description''' || Version 1 DLT Decoder
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 1.0.0 || 2023w23.5 || - || netcoreapp3.1 || Full || Full || Log, Log.Dlt, CommandLine, Environment, CrashReporter, Trace, SerialPortStream
+|
+|-
+| 1.0.1 || 2024w10.6 || - || net6.0, net8.0 || Full || Full || SysCompat, Log, Log.Dlt, CommandLine, Environment, CrashReporter, Trace, SerialPortStream, Path
+| Get CommandLine improvements.
+|-
+| 1.0.2 || 2025w16.7 || - || net6.0, net8.0 || Full || Full || SysCompat, Log, Log.Dlt, CommandLine, Environment, CrashReporter, Trace, SerialPortStream, Path
+| Bug fixes, 802.1ad Q-in-Q decoding
+|}
+
+=== RJCP.DLL.Path ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.IO.Path.dll
+|-
+| '''Submodule Path''' || framework/path
+|-
+| '''Namespace''' || RJCP.IO
+|-
+| '''Description''' || Read and parse Windows and Linux path strings<br>(0.2.1) Read ELF and PE files<br>(0.2.1) Test File Node information
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || net40 || netstd2.1 || Full || Full || Environment
+|
+|-
+| 0.2.1 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Full || Mono.Posix 4.0 (NetCore), SysCompat, Environment, Datastructures
+| Adds FileSystemNodeInfo. Needed for Environment.Version and DltDump. Reads ELF and PE files, Needed for Environment.Version.
+|}
+
+=== RJCP.DLL.SerialPortStream ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.SerialPortStream.dll
+|-
+| '''Submodule Path''' || framework/serialportstream
+|-
+| '''Namespace''' || RJCP.IO.Ports
+|-
+| '''Description''' || 
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 3.0.0 || 2023w23.5 || net40, net45 || netstd2.1 || Full || Full || Mono.Posix 4.0, BufferIO, Trace, DeviceMgr
+|
+|-
+| 3.0.1 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || Mono.Posix 4.0 (net4x), SysCompat, BufferIO, Trace, DeviceMgr
+| Remove interface. Minor performance for .NET 4.6.2. Not critical.
+|-
+| 3.0.2 || 2025w16.7 || net40, net462 || net6.0, net8.0 || Full || Full || Mono.Posix 4.0 (net4x), SysCompat, BufferIO, Trace, DeviceMgr
+| ConfigureAwait(false)
+|}
+
+:{| class=wikitable
+| '''Assembly''' || RJCP.SerialPortStream.Virtual.dll
+|-
+| '''Submodule Path''' || framework/serialportstream
+|-
+| '''Namespace''' || RJCP.IO.Ports
+|-
+| '''Description''' || Virtualised implementation not using hardware
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Test Dependencies
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 3.0.0 || 2023w23.5 || net40, net45 || netstd2.1 || Full || Full || SerialPortStream, BufferIO
+|-
+| 3.0.1 || 2024w10.6 || net40, net462 || net6.0, net8.0 || Full || Full || SerialPortStream, BufferIO
+|}
+
+=== RJCP.DLL.Text ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.Text.dll
+|-
+| '''Submodule Path''' || framework/textutils
+|-
+| '''Namespace''' || RJCP.Core.Text
+|-
+| '''Description''' || Static library implementing SPrintF. Taken from HELIOS.Datastructures. Can add HexUtils later. See [https://devfxio.net/jira/browse/DOTNET-247 DOTNET-247]
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.5.0 || 2023w23.5 || net40 || netstd2.1 || Full || Full || -
+|-
+| 0.5.1 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Full || SysCompat
+| Perf improvement for .NET 4.0 (DOTNET-826)
+|}
+
+=== RJCP.DLL.Thread ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Threading.dll
+|-
+| '''Submodule Path''' || framework/thread
+|-
+| '''Namespace''' || RJCP.Threading
+|-
+| '''Description''' || Provide extensions for threading to .NET<br>(0.2.0) ITask interface
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || || netstd2.1 || Full || Full || -
+|
+|-
+| 0.2.1 || 2024w10.6 || || net6.0, net8.0 || Full || Full || -
+| Minor performance improvement (DOTNET-833)
+|}
+
+=== RJCP.DLL.Trace ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Diagnostics.Trace.dll
+|-
+| '''Submodule Path''' || framework/trace
+|-
+| '''Namespace''' || RJCP.Diagnostics.Trace
+|-
+| '''Description''' || LogSource, LoggerTraceListener allowing easy interoperability between .NET Framework and .NET Core. Don't use unless .NET Framework compatibility is required.
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || net40 || netstd2.1 || Full || Full || -
+|-
+| 0.2.1 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Full || SysCompat
+|}
+
+=== RJCP.DLL.VolumeDeviceInfo ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.IO.VolumeDeviceInfo.dll
+|-
+| '''Submodule Path''' || framework/volumedevinfo
+|-
+| '''Namespace''' || RJCP.IO.Storage
+|-
+| '''Description''' || Get detailed information about volumes on Windows
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+|-
+! NetFx !! NetCore
+! Win !! Linux
+! Test !! DevInfo
+|-
+| 0.8.0 || || net40 || net6.0, net8.0 || Full || - || SysCompat, Environment || SysCompat
+|}
+
+=== RJCP.DLL.Xml ===
+:{| class=wikitable
+| '''Assembly''' || RJCP.Core.Xml.dll
+|-
+| '''Submodule Path''' || framework/xml
+|-
+| '''Namespace''' || RJCP.Core.Xml
+|-
+| '''Description''' || Support reading XML. Taken from HELIOS
+|}
+
+:{| class=wikitable
+! rowspan=2 | Version
+! rowspan=2 | Released
+! colspan=2 | Framework
+! colspan=2 | OS
+! rowspan=2 | Dependencies
+! rowspan=2 | Notes
+|-
+! NetFx !! NetCore
+! Win !! Linux
+|-
+| 0.2.0 || 2023w23.5 || net40 || netstd2.1 || Full || Full || Datastructures
+|
+|-
+| 0.2.1 || 2024w10.6 || net40 || net6.0, net8.0 || Full || Full || SysCompat, Datastructures
+| Bugfix <code>NullReferenceException</code>
+|}
+
+=== Dependency Summary ===
+The dependency tree is generated online using a local copy of PlantUML. Version 2025w16.7
+{| class=wikitable
+|
+<html>
+<img width="100%" src="https://www.plantuml.com/plantuml/png/dLPDZvim4BtpAz2UksXLLQkeMd4ej5AgLALB6krXBnPn4cjZcngpxQhgVw_j0TiO4f6Sy3nctdmmCwP6rGlQu_YBG1J_vk8bAR4Ww5Xm8KifCABntoYEAqvhpZ2JyStZrwn8dbcebco8a2qwtiIeYSkYD7ByyC2m_73tBjQF-_Tf2iXz0j0YkKlJMVGzxJp6Vr4zocl5zvEfv0Jj6MyagHhbLsab-L4QTzrvNiWZcfvYEhvnnkk3odDB61XQQSeyD5v-L_O5aWTZgWzzcQRBCscVurTIOSC0ntcbdkJQy6DBCT0isOvxh5gCpXSlgzjbRaooukSolooNW4gWvl28QzL7M02bZuGfmdCnprF61TOkEAM8RLU4GV4oQixNLI_ZM_nBJH6HRq2cv1yWNqjeWbpZFz3J-d1PGJk69mgZ_VHjTKLpVMftk-u3m75UDkCf_inUYU2CQlwfQUwYzTICKoMVZteEKxB1eY6SzOozFCnbSQ63ygrHBLGZ2DHASnVT2TOSITH8qLQo5RY1-Hj0rxNJSBhM0dKRmvpELpZgFlpjzZPrQKOmuWPK9VL5JwSRAQVb0vwUDorEDmGz_S4kS1PZsEGtzSAH1UKDty9AjJvysNtpZ-ElCj24C7Gpdp9K1dvdMdyZKDyIOzG5h6ykpwSLXsb6_HrftYbX25XR1vspLxibi5VRAZBtcKt4IIvMXmNi-eV1uD1xJeQYEjbnMGXYjtyoe5QK0T8HcxKQCC5C1A1UdwUWOV3_0G00.png"/>
+</html>
+|-
+| Dependency Tree
+|}
+
+==Development Information==
+===Main Development===
+The project builds and runs with full support on Windows 10 and 11, using .NET Core and .NET Framework with the appropriate SDKs installed.
+* Visual Studio 2022 is used for development
+** Visual Studio 2019 was required for .NET Framework 4.0 to 4.5.1 (for compatibility with Windows XP)
+** Note, after installing Visual Studio 2022 v17.7 on Windows 11 22H2, I didn't need to install Visual Studio 2019.
+* Development basis is .NET Core 6.0
+** .NET Core 7.x on Linux appears compatible with .NET Core 6.0 (now that we've dropped .NET Standard 2.1 and .NET Core App 3.1).
+
+====The Main Development Branch====
+The main development branch for all repositories is <code>master</code> which is used to keep to the ''head'' of the development.
+
+==== Usage of Submodules ====
+Submodules is key to the configuration management of independent libraries. All development is made from the [https://devfxio.net/bitbucket/projects/NETFW/repos/rjcp.base/browse rjcp.base] <code>master</code> branch. This is the latest and greatest software. It might contain libraries that are used, but not intended yet for release (e.g. non-stable APIs).
+
+The release branch then chooses which libraries, and their versions to release. For example, it may be that the release branch maintains an official release on an older version. This can be easily chosen by which submodules are at what level without having to necessarily maintain branching on the submodules themselves. The configuration is chosen by the commit identifiers of the submodules on the rjcp.base release branch.
+
+===.NET Versions===
+.NET Frameworks are going out of support. This is the current status. For now, this project supports .NET 4.0, 4.6.2 or later, and .NET Standard 2.1
+{| class="wikitable"
+!Framework version
+!NUnit3TestAdapter versions
+!Comment
+|-
+|Net Core 3.1
+|3.8 - up to latest
+|
+|-
+|Net Framework 4.x-4.6.1
+| All up to 4.3.x
+|
+|-
+|Net Framework 4.6.2 - 4.8
+|3.8 - up to latest
+|
+|-
+|Net 6
+|Works with 4.1 and upwards
+|May also work with earlier versions, but not tested
+|-
+|Net 8+
+|Works with 4.4 and upwards
+|
+|}The decision to support this is documented in the repository <code>doc/NET_Framework.md</code> and is primarily to the availability of test support in the SDKs (.NET 4.0 is still built, but test support is now removed).
+*.NET 4.0-4.5.1 dropped in VS2022
+*.NET 4.0-4.6.1 dropped in VS 17.4.0, but compiling and targetting appears to work for VS 17.8 again.
+*.NET 4.0-4.5.1 dropped in NUnit 4.4.0
+
+== Configuration Management ==
+The main goal is to deliver from the ''master'' branch whereever possible. This keeps the development simpler. This is achieved by the [[#RJCP.MSBuildTasks]] project that checks for changes, and can apply git information directly into the binary. It also uses GIT to enforce the updates of the version information if there is a change in the repository. If there are updates but these don't affect the code, the <tt>.rjbuild</tt> file can be used to provide overrides for the release (applicable to only a specific hash).
+
+This section describes how to manage the releases and dependencies between the projects. Goals of the release process:
+*Be able to handle hot fix releases to projects without necessarily changing dependencies, unless a fix is needed
+*Be able to do a "partial" release for NuGet packages
+
+The RJCP Framework will only maintain libraries. It will not be used to maintain other larger applications. These should be done in separate base projects, or scripts to pull the GIT repositories - see [[Organization of GIT Repositories]].
+
+=== Choosing the Branch for a Release ===
+All work should usually be committed only the the ''HEAD'' of the ''master'' branch, when it is ready and complete. If the state of the ''master'' branch is such that it can be released as is, then the release can be made from the ''master'' branch simplifying the process a little.
+
+If there is any reason to cherry-pick particular submodules for the release, usually updating only specific submodules from a previous release, then it is recommended to make a branch from the last release tag, update the submodules for the specific versions necessary and release from that.
+
+=== Choosing a Release Tag ===
+The name of a release tag from the base repository shall be in the form of <code>release/'''YYYY'''w'''WW'''.'''D'''</code> where:
+*<code>YYYY</code> is the year.
+*<code>WW</code> is the week number, As per the [https://en.wikipedia.org/wiki/ISO_week_date ISO week date], weeks start with Monday and end on Sunday. The ISO 8601 definition for week 01 is the week with the first Thursday of the Gregorian year.
+*<code>D</code> is the day, where <code>1</code> is the first day, Monday, and <code>7</code> is Sunday.
+
+=== Release from a Branch ===
+Releasing from a branch is because it is not possible to release entirely from the master branch. There might only need to be an update for a single repository, while other repositories are still a work in progress. Because submodules are used, it's possible to choose the precise git commit version to build for.
+
+Warning: Releasing from a release branch likely has less testing, as it is a configuration that is new for the release itself. most testing and builds are done from the master branch. The code should be inspected and tested specific to the release being made.
+
+One peril of releasing from a branch regularly is effectively creating a new fork that is not as well tested. If multiple releases occur from a release branch and that becomes older, some software may be developed and no longer be compatible, with testing being insufficient due to no cross-branch testing. Generally, no testing is done on the packages once their built (because all projects have <code>ProjectReference</code> tags, instead of <code>PackageReference</code> tags).
+
+==== Release Branching ====
+From the repository [https://devfxio.net/bitbucket/projects/NETFW/repos/rjcp.base/browse rjcp.base], choose the closest version to release from. Usually this is the last release tag if there is a single library being modified. If only a single library is being held back, it might make more sense to create the branch from the ''HEAD'' of the ''master'' instead. It doesn't matter what the branch name will be, this is only temporary until a tag is applied. Then the branch can be deleted (with it being referenced by the tag).
+
+Still, it is recommended to use the branch <code>release/latest</code>. Reset the branch to the location where the release is being made from. This can make it easier later to find where to branch from should a new partial release, or a hotfix release is needed.
+
+Be sure to cherry-pick any necessary commits from the <tt>rjcp.base</tt> repository to the branch - another reason to use the ''HEAD'' of ''master'' instead.
+
+A release branch can also be a hot-fix branch.
+
+==== Hot Fix Branch ====
+A hotfix to a project can be released with a patch (when a new version is not monotonically increasing). This could be to fix a critical bug on a specific version of a library, where no other library dependencies should change. The following rules should be followed:
+* Hot fixes should be avoided wherever possible as they can easily break versioning. Consider instead providing a new normal release with the fix.
+* A hotfix should not break dependencies with existing software. Hot fix branches should not be made from existing hotfix branches.
+* The hotfix should be branched from an existing release tag <code>YYYYwWW.D</code>.
+* The branch on the ''submodule'' should be called <code>hotfix/YYYYwWW.D</code>.
+* The label for the hotfix branch should be <code>"release/YYYYwWW.D-'''x'''</code>, where here the <code>x</code> is first <code>0</code>, and subsequent hotfixes increments from the last value of <code>x</code>. Or if it makes more sense, use a normal release tag if the hotfix is on the most recent release..
+**Motivation for ''release'' in the label name is to allow project files to not have to adapt, other than the version number, when using my MSBuild Build Tasks that has a label based on a reference that should be the same for all releases.
+
+==== Long Term Release Branch ====
+Long Term Branches are branches that are made as required with version updates for a specific period of time (may be initially undefined, but assumed to be not for-ever lasting). For example, an application must maintain versions for a release, but may require some backporting of features. In this case, the branch may be taken from an existing label, and new labels are created called <code>release/LTB/''APP''/''YY''w''WW''.''D''-''x''</code>
+
+In case that an LTB requires a bump of a library to the next major or minor version, other packages shall also be bumped to be consistent with the <code>release/latest</code> branch.
+
+=== Creating a Release ===
+The following steps help in planning a release (it should be updated continuously)
+<ol>
+<li>Check out (or create) from ''master'' or the release branch.</li>
+<li>Compare the last release of each submodule with the current <code>master</code> and if necessary, update the submodule while on the release branch.</li>
+* If any such submodule shouldn't be updated (i.e. it implements a new feature that should not be built against), then this indicates a release branch is necessary.
+** Ensure to grab all the latest script updates from the base repository so it doesn't differ from master.
+* If the reason is due to non-code, then we can still release from the master branch, not apply a label and override the release label in the <tt>.rjbuild</tt> file later.
+<li>Check each project metadata for correctness.</li>
+:{| class=wikitable
+! Check List Entry !! Notes
+|- 
+| ▢ Check the <tt>.csproj</tt> project tag <code>TargetFrameworks</code> against the tables in the Wiki section [[#Library Detailed History]] and the PlantUML [[#Dependency Summary]]. Update the Wiki page. ||
+|-
+| ▢ Check the <tt>.csproj</tt> project tag <code>Version</code> against the tables in [[#Library Detailed History]]. Update the version in the <tt>.csproj</tt> in the submodule as necessary. Update the Wiki page, where the table in [[#Next Release Preparation]] can help to update first. ||
+|-
+| ▢ Check the project <tt>.csproj</tt> files have metadata, such as copyright updated. ||
+|-
+| ▢ Check dependencies in the <tt>.csproj</tt> file against the wiki page, and update the Wiki section [[#Library Detailed History]] and the PlantUML [[#Dependency Summary]] ||
+|-
+| ▢ Check the project <tt>.csproj</tt> if it has <code><IsPackable>false</IsPackable></code>, then it won't be a NuGet release ||
+|-
+| ▢ Check the project <tt>.csproj</tt> packages generally have <code><RevisionControlStrict>true</RevisionControlStrict></code>. ||
+|-
+| ▢ Files <tt>LICENSE.md</tt> and <tt>README.md</tt> are reviewed for dates and updated ||
+|}
+<li>Check the build works as expected. This will check that we have the strong key, and the Authenticode signing key.</li>
+<ul>
+<li>Copy the strong signing key <tt>rjcp.snk</tt> to the base repository <tt>rjcp.base</tt>.</li>
+<li>Ensure that the private Authenticode Signing key that matches the public key in the repository is installed. If the public key is out of date, should create a new code signing certificate.</li>
+<li>Ensure that an appropriate version of <tt>signtool.exe</tt> is in the path</li>
+* Windows 7 SDK - Do not use <tt>C:\Program Files (x86)\Microsoft SDKs\Windows\v7.1A\Bin</tt>
+* WIndows 11 SDK - <tt>C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64</tt>
+<div/>
+ PS> '''$Env:Path += ";C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64"'''
+<li>Build the Debug version and ensure all test cases pass. Each set checks all possibilities looking for errors.</li>
+(Debug Configuration with most tests, No Strong Name, No Authenticode.)
+<div/>
+ $ '''git rj clean'''
+ $ '''git rj build'''
+<li>Build the Debug with a Strong Name and ensure all test cases pass.</li>
+(Debug Configuration with most tests, Strong Name, No Authenticode.)
+<div/>
+ $ '''git rj clean'''
+ $ '''git rj build -c devsn'''
+<li>Build the Preview release version. To check the labels are correct, you might want to build without providing test cases.</li>
+(Release Configuration and checks labels, No Strong Name, No Authenticode.)
+<div/>
+ $ '''git rj clean'''
+ $ '''git rj build -c preview --build'''
+</ul>
+<li>For the submodules that have changed since the last release</li>
+* If there are changes that this should be built:
+** Apply the tag on the submodule
+** Update the release table above with the release tag information
+* Else if there are changes, but none are code based, modify the file <tt>.rjbuild</tt> to include an override, if there is a change in the repository that creates a warning, but can be safely ignored. Reasons to ignore are:
+** Changes to the <tt>.csproj</tt> file that only affect the build or analysis tasks
+** Changes to the <tt>.editorconfig</tt> file in the repository
+* Else if there are no changes that register as a GIT diff, the tag is already applied
+* Repeat the <code>preview</code> until the results build as expected.
+
+<br>
+To create the <tt>.rjbuild</tt> override file, open it from <tt>rjcp.base/.rjbuild</tt>.
+<ul>
+<li>Get the SHA-1 commit hash of the repository that is currently checked out (this will also be the submodule ref when checking in)</li>
+<li>Apply the labels for the projects that will be updated</li>
+<li>For the projects that won't be updated, create entries like:</li>
+<syntaxhighlight lang="toml">
+[git-overrides]
+;CPUID
+1c0c36f67895cba1c4fd1cb55a1c8a9726d78d93 = release/v0.8.1
+;Datastructures
+9c511cc61dcc7ccbc05b5a5dbde1dc033c2f6873 = release/v0.2.1
+;Environment
+834350fd91bdb101350ea8a71982206872807871 = release/syscomp/v0.2.0,release/v0.3.0
+</syntaxhighlight>
+
+Note here, that the hash is first, and then a comma-separated list of labels that should be overridden for the hash. It's not necessary to provide the name of the repository, as it is extremely unlikely that any repository when checked out will have identical hashes (if you're extremely unlucky to do so, buy a lottery ticket, or just commit amend with a new date).
+
+The <tt>Environment</tt> repository has three projects, only two are listed here, because they don't need to be updated, but the third one does. This mechanism allows to update and rebuild partially.
+</ul>
+
+<li>Build the release</li>
+<ul>
+<li>Record the Operating System Version, the .NET SDKs being used in [[#Release History]]</li>
+<li>Delete the folder <tt>distribute</tt></li>
+<li>Confirm what is being built. Important is the current branch (you might have local changes that haven't been pushed yet, that's OK until last)</li>
+<div />
+ > '''git rj clean'''
+ > '''git rj status'''
+ [----] base                           2c62caf7cde (commits: 1 / 0) [release/latest -> origin/master]
+ [-T--] framework/commandline          0c10f695b94 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/bufferio             18c3f381a2d (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/devicemgr            fc64e37d80d (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/cpuid                d65bbb8abf6 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/datastructures       b42dc1b808a (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/crashreporter        aa5c927de83 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/environment          ad04c67bb36 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/log                  1a0569afd4a (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/nunitextensions      ad0f45ef052 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/path                 e6762b50d78 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/textutils            1ca868e603e (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/thread               1e23820ce24 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/volumedevinfo        96b9a30fb6e (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/xml                  50220728979 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/trace                5927957c2e8 (commits: 0 / 0) [master -> origin/master]
+ [-T--] framework/serialportstream     dd2e66b215d (commits: 0 / 0) [master -> origin/master]
+<li>Build the release (<code>--release</code> runs executes build, test, pack, doc):</li>
+<div />
+ > '''git rj build --release'''
+</ul>
+It creates:
+* The build in <code>Release</code> configuration, also signing the binaries as per the project files
+* Executes all unit tests
+* Generates packages
+* Documentation build will fail (2024w10) - SHFB must be updated
+<li>Check the outputs. You might want to check the documentation that it is correct. If corrections are needed, make them on the submodules as required. You will need to go back to step #5 and #6</li>
+<li>Update Jira</li>
+* Go through the release history in GIT from the reference with the label to the last reference, and update the Jira tickets with the release version.
+* Use the '''RJCP Integration''' structure board set up. It shows all components with tickets in the ''Integration'' state.
+** First update all tickets without a fix version. This will help capture those with multiple components. Do this using the Bulk Edit feature.
+** Transition all the tickets that are released to the ''Released'' state via a Bulk Edit.
+** Set the Version to Released with the date of the release (so that subtasks are effectively released)
+<li>Update the GIT repositories</li>
+<div />
+The first command pushes the master branch for all repositories. If you created a hotfix branch on the submodule, you'll need a different command to push it.
+ > '''git submodule foreach "git push origin master"'''
+ > '''git submodule foreach "git push origin --tags"'''
+This pushes the current branch. If you have multiple repositories (bitbucket, github), ensure to push them all.
+ > '''git push origin'''
+ > '''git push origin --tags'''
+<li>Update Subversion</li>
+* Ensure the path https://svn.home.lan/binaries/dotnet/nuget is checked out
+* Copy the files from <tt>distribute/nuget</tt> is copied to this folder (don't overwrite existing files)
+** Files that are regenerated will be different due to build times, but they should have been built from the same label. In this case, the existing versions are still compatible and should be used.
+* Copy the Help folder into the SVN <tt>nuget/Help</tt> folder.
+* Check in with the comment <tt>RJCP Release YYYYwWW.D</tt> (the same as the release tag)
+</ol>
+
+It will be up to the next commit on the <code>master</code> branch to update the version if it has been released.
+
+=== Restoring a Release ===
+Release builds are not hermetic, rebuilding will generate new images and new debug information which is incompatible with already existing builds.
+
+<ol>
+<li>Check out the repositories</li>
+<div />
+ $ '''git checkout release/2023w23.5'''
+ $ '''git submodule update'''
+<li>Rebuild</li>
+<div />
+ $ '''git rj clean'''
+ $ '''git rj build --release'''
+</ol>
+
+Note, this rebuild generates new PDB files with new timestamps. They can't be used for debugging, but can be copied to existing image installations, useful to confirm if debugging is needed.
+
+==Common Code==
+There are a few locations in the repository where there is ''similar'' code. Similar code means the modules are not identical, and are forked for various reasons:
+*Slightly different use cases, and a specific application shouldn't enforce a specific implementation in a generic library
+*Reduction of library dependencies in specific and common use cases (often to reduce small code modules)
+
+A table of similar functionality is maintained as:
+:{| class="wikitable"
+! Library Module !! Class/Functionality !! Reused in Module !! Notes
+|-
+| BufferIO || AsyncResult || MSBuild || AsyncResult is used by a <code>Process</code> module and similar for executing processes. There is no generic library implemented yet for this, and is a test. If we make Process its own assembly, we might consider replacing functionality with the library.
+|-
+| Datastructures || SemVer2 || MSBuild || Handling NuGet version information
+|-
+| CodeQuality || INI Files || MSBuild || Loading the <tt>.rjbuild</tt> file.
+|-
+| Environment || NetVersion || CrashReporter || The crash reporter needs a smaller version specific for crash reports. It is used as an internal detail.
+|-
+| Environment || WinVersion || CrashReporter (OSVersion) || The crash reporter needs a smaller version specific for crash reports. It is used as an internal detail.
+|}
+
+The <code>CrashReporter</code> may '''not''' use any other library dependency. It must be specifically internal to this library and cannot try and include any other library. Maintaining this requirement allows an application to choose the version of <code>CrashReporter</code> independent of the version of any other library without fear of conflict in name spaces or classes. If the alternative were true, a user would be force to upgrade one, or the other library (or be forced to keep them downgraded) based on a decision to use independent functionality.
+
+==Old Release History==
+===SerialPortStream===
+Releases before the RJCP.Framework for the [[SerialPortStream]] are listed here. These were built in the repository without any other dependencies. Detailed release notes for Version 2.x are on [[SerialPortStream Release Notes]] (as well as in the repository itself). Building is documented at [[SerialPortStream Build Notes]] and is stand-alone up to v2.x (v3.x will require the RJCP.Framework).
+
+{| class="wikitable"
+!Date
+!Release
+!Notes
+|-
+|30/09/2012||v1.0.0|| First release (no NuGet)
+|-
+|13/10/2012||v1.1.0|| Fixes (no NuGet)
+|-
+|10/01/2014||v1.1.1|| Fixes (no NuGet)
+|-
+|26/12/2014||v1.1.2|| Fixes (first NuGet package)
+|-
+|25/05/2015||v1.1.3||Fixes
+|- 
+|01/08/2015||v1.1.4||Fixes
+|-
+|07/04/2016||v1.2.0|| Moved to GitHub. Tests use NUnit.
+|-
+|25/05/2016||v2.0.0|| First release for Linux + Windows
+|-
+|07/09/2016||v2.0.1||[[SerialPortStream Release Notes]]
+|-
+|07/09/2016||v2.0.1.1||[[SerialPortStream Release Notes]]
+|-
+|13/10/2016||v2.0.2||[[SerialPortStream Release Notes]]
+|-
+|25/03/2017||v2.1.0||[[SerialPortStream Release Notes]]
+|-
+|08/04/2017||v2.1.1||[[SerialPortStream Release Notes]]
+|-
+|26/05/2017||v2.1.2||[[SerialPortStream Release Notes]]
+|-
+|26/04/2018||v2.1.3||[[SerialPortStream Release Notes]]
+|-
+|01/06/2018||v2.1.4||[[SerialPortStream Release Notes]]
+|-
+|14/11/2018||v2.2.0||[[SerialPortStream Release Notes]]
+|-
+|02/05/2020||v2.2.1||[[SerialPortStream Release Notes]]
+|-
+|08/05/2020||v2.2.1.1||[[SerialPortStream Release Notes]]
+|-
+|05/07/2020||v2.2.2||[[SerialPortStream Release Notes]]
+|-
+|13/04/2021||v2.3.0||[[SerialPortStream Release Notes]]
+|-
+|19/04/2021||v2.3.1||[[SerialPortStream Release Notes]]
+|-
+|21/12/2021||v2.4.0||[[SerialPortStream Release Notes]]
+|-
+|01/02/2023||v2.4.1||[[SerialPortStream Release Notes]]
+|-
+|29/02/2024||v2.4.2||[[SerialPortStream Release Notes]]
+|}
